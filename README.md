@@ -33,14 +33,26 @@ In [Top7 (PDB 1QYS)](https://www.rcsb.org/structure/1QYS), seven residues form a
 
 ## Datasets
 
-The two evaluation sets pair 2D sketches with residue masks and reference Cα coordinates. Each is available as a ZIP archive and as a Hugging Face `test` split.
+[**Sketch2Backbone**](https://huggingface.co/datasets/LrZhang/Sketch2Backbone) is the synthetic corpus used for Stage 1. Each record pairs a 2D sketch with a residue mask, input and reference Cα coordinates, camera parameters and secondary-structure labels. The records form a single collection named `corpus`.
+
+[Browse the corpus](https://huggingface.co/datasets/LrZhang/Sketch2Backbone/viewer/default/corpus) · [Download the Parquet files](https://huggingface.co/datasets/LrZhang/Sketch2Backbone/tree/main/data) · [Restore PyTorch and PNG files](https://huggingface.co/datasets/LrZhang/Sketch2Backbone#download-the-full-corpus)
+
+Install `datasets` and `Pillow` to read a sample from the first shard.
+
+```python
+from datasets import load_dataset
+
+shard = "hf://datasets/LrZhang/Sketch2Backbone/data/corpus-00000-of-00433.parquet"
+sample = load_dataset("parquet", data_files={"corpus": shard}, split="corpus")[0]
+print(sample["sample_id"], sample["image"].size)
+```
+
+The two evaluation sets are available separately.
 
 | Benchmark | Tasks | Access |
 | --- | --- | --- |
 | [Sketch2Backbone-Test](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test) | **470** local edits across 100 CATH domains, including the revised mask for `1u34A00_view01` | [ZIP](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test/resolve/main/Sketch2Backbone-Test.zip) · [Browse](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test/viewer/default/test) |
 | [Sketch2Backbone-Linker](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker) | **368** inter-domain linker tasks from 350 AlphaFold DB predictions and 18 experimental structures | [ZIP](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker/resolve/main/Sketch2Backbone-Linker.zip) · [Browse](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker/viewer/default/test) |
-
-[Sketch2Backbone-Splits](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits) provides the fixed Stage 1 filename lists for the synthetic corpus. The lists cover [398,804 training](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/train.txt), [22,382 validation](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/val.txt) and [22,069 held-out](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/test.txt) samples. The held-out partition is separate from both evaluation sets. The lists do not include the underlying tensors or images.
 
 ---
 
