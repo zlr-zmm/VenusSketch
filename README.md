@@ -11,7 +11,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Original code license](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 
-[Example](#top7-example) · [Installation](#1-installation) · [Checkpoints](#2-checkpoints) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
+[Example](#top7-example) · [Test set](#test-set) · [Installation](#1-installation) · [Checkpoints](#2-checkpoints) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
 
 <br/>
 
@@ -30,6 +30,12 @@
 In [Top7 (PDB 1QYS)](https://www.rcsb.org/structure/1QYS), seven residues form a β-strand between A15 and A23. We supplied a four-turn sketch and 15 helix labels. The refined segment has **nine consecutive helical positions followed by six coil positions**, as assigned from the exported Cα coordinates. All 85 retained Cα positions match the input.
 
 [Input PDB](docs/top7/input.pdb) · [Output PDB](docs/top7/stage2_result.pdb)
+
+## Test set
+
+[Sketch2Benchmark-Test on Hugging Face](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test) contains **470 editing tasks across 100 CATH domains**. Each task pairs a sketch with a residue mask, camera parameters and reference Cα coordinates. This release uses the revised local mask for `1u34A00_view01`.
+
+[Download the test set (ZIP)](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test/resolve/main/Sketch2Benchmark-Test.zip) · [Browse the samples](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test/viewer/default/test)
 
 ---
 
