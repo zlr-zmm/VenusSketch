@@ -9,7 +9,7 @@
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React + Molstar](https://img.shields.io/badge/Frontend-React%20%2B%20Mol%2A-0b6571?logo=react&logoColor=white)](https://molstar.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![License](https://img.shields.io/badge/License-Non--Commercial%20Academic-b91c1c)](LICENSE)
+[![Original code license](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 
 [Example](#top7-example) · [Installation](#1-installation) · [Checkpoints](#2-model-files) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
 
@@ -120,4 +120,4 @@ The exported PDB keeps the original coordinates of retained atoms and renumbers 
 
 ## License
 
-This repository and released model weights are licensed strictly for **non-commercial academic research and educational use only** — any commercial use is prohibited without prior written permission. See [`LICENSE`](LICENSE) for full terms.
+The original VenusSketch code and documentation use the MIT License. Model weights are restricted to non-commercial academic research and education. See [`LICENSE`](LICENSE) for the full terms.
