@@ -11,7 +11,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Original code license](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 
-[Example](#top7-example) · [Test set](#test-set) · [Installation](#1-installation) · [Checkpoints](#2-checkpoints) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
+[Example](#top7-example) · [Datasets](#datasets) · [Installation](#1-installation) · [Checkpoints](#2-checkpoints) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
 
 <br/>
 
@@ -31,11 +31,16 @@ In [Top7 (PDB 1QYS)](https://www.rcsb.org/structure/1QYS), seven residues form a
 
 [Input PDB](docs/top7/input.pdb) · [Output PDB](docs/top7/stage2_result.pdb)
 
-## Test set
+## Datasets
 
-[Sketch2Benchmark-Test on Hugging Face](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test) contains **470 editing tasks across 100 CATH domains**. Each task pairs a sketch with a residue mask, camera parameters and reference Cα coordinates. This release uses the revised local mask for `1u34A00_view01`.
+The two evaluation sets pair 2D sketches with residue masks and reference Cα coordinates. Each is available as a ZIP archive and as a Hugging Face `test` split.
 
-[Download the test set (ZIP)](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test/resolve/main/Sketch2Benchmark-Test.zip) · [Browse the samples](https://huggingface.co/datasets/LrZhang/Sketch2Benchmark-Test/viewer/default/test)
+| Benchmark | Tasks | Access |
+| --- | --- | --- |
+| [Sketch2Backbone-Test](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test) | **470** local edits across 100 CATH domains, including the revised mask for `1u34A00_view01` | [ZIP](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test/resolve/main/Sketch2Backbone-Test.zip) · [Browse](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Test/viewer/default/test) |
+| [Sketch2Backbone-Linker](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker) | **368** inter-domain linker tasks from 350 AlphaFold DB predictions and 18 experimental structures | [ZIP](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker/resolve/main/Sketch2Backbone-Linker.zip) · [Browse](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Linker/viewer/default/test) |
+
+[Sketch2Backbone-Splits](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits) provides the fixed Stage 1 filename lists for the synthetic corpus. The lists cover [398,804 training](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/train.txt), [22,382 validation](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/val.txt) and [22,069 held-out](https://huggingface.co/datasets/LrZhang/Sketch2Backbone-Splits/resolve/main/splits/test.txt) samples. The held-out partition is separate from both evaluation sets. The lists do not include the underlying tensors or images.
 
 ---
 
