@@ -25,13 +25,11 @@
 
 ## Top7 example
 
-![Top7 before editing, a four-turn sketch with 15 supplied helix labels, and the refined trace with nine helix and six coil positions](docs/top7/comparison.png)
+![Top7 before editing, a four-turn sketch with 15 supplied helix labels, and the refined trace with nine helix and six coil positions](docs/top7-example.png)
 
 In [Top7 (PDB 1QYS)](https://www.rcsb.org/structure/1QYS), seven residues form a β-strand between A15 and A23. We supplied a four-turn sketch and 15 helix labels. The refined segment has **nine consecutive helical positions followed by six coil positions**, as assigned from the exported Cα coordinates. All 85 retained Cα positions match the input.
 
-With the same sketch and the secondary-structure field left blank, all 15 positions were assigned coil. The [side-by-side comparison](docs/top7/README.md) includes both requests and outputs.
-
-[Input PDB](docs/top7/input.pdb) · [Sketch and camera](docs/top7/request.json) · [Output PDB](docs/top7/stage2_result.pdb) · [Viewer screenshot](docs/top7/viewer.png)
+[Input PDB](docs/top7/input.pdb) · [Output PDB](docs/top7/stage2_result.pdb)
 
 ---
 
@@ -108,9 +106,9 @@ The launcher installs the frontend packages on first use and starts both servers
 
 ## 4. Usage
 
-![The VenusSketch interface showing a locked view of Top7, a four-turn stroke and the supplied helix labels](docs/top7/viewer.png)
+![The VenusSketch interface showing a locked view of Top7, a four-turn stroke and the supplied helix labels](docs/viewer.png)
 
-1. **Load a structure.** Select or drop a single-chain `.pdb` or `.ent` file up to 10 MB. Try [Top7](docs/top7/input.pdb) or the [synthetic trace](docs/synthetic-trace.pdb).
+1. **Load a structure.** Select or drop a single-chain `.pdb` or `.ent` file up to 10 MB, such as the [Top7 input](docs/top7/input.pdb).
 2. **Pick two anchors.** Click residues or enter their PDB identifiers. The Top7 example uses `15` and `23`. The viewer hides the residues between them.
 3. **Set the length.** The residue count excludes the anchors. Leave secondary structure blank to use Stage 1 predictions, or enter one label per position from Start to End. Use `C` for coil, `H` for helix, `E` for strand and `U` for unknown.
 4. **Draw a stroke.** Rotate the structure until both anchors are visible. Click **Lock view** and draw from the green Start anchor to the purple End anchor.

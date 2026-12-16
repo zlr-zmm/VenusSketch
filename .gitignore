@@ -26,10 +26,8 @@ release_assets/
 *.ent
 *.cif
 *.fasta
-!docs/synthetic-trace.pdb
 !docs/top7/input.pdb
 !docs/top7/stage2_result.pdb
-!docs/top7/unlabeled.pdb
 
 # Frontend build and test output
 web/node_modules/
