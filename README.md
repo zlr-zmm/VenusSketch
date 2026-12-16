@@ -33,11 +33,17 @@ In [Top7 (PDB 1QYS)](https://www.rcsb.org/structure/1QYS), seven residues form a
 
 ## Datasets
 
-[**Sketch2Backbone**](https://huggingface.co/datasets/LrZhang/Sketch2Backbone) is the synthetic corpus used for Stage 1. Each record pairs a 2D sketch with a residue mask, input and reference Cα coordinates, camera parameters and secondary-structure labels. The records form a single collection named `corpus`.
+[**Sketch2Backbone**](https://huggingface.co/datasets/LrZhang/Sketch2Backbone) contains **443,255 synthetic samples** in a single collection named `corpus`. Each record pairs a 2D sketch with a residue mask, input and reference Cα coordinates, camera parameters and secondary-structure labels.
 
 [Browse the corpus](https://huggingface.co/datasets/LrZhang/Sketch2Backbone/viewer/default/corpus) · [Download the Parquet files](https://huggingface.co/datasets/LrZhang/Sketch2Backbone/tree/main/data) · [Restore PyTorch and PNG files](https://huggingface.co/datasets/LrZhang/Sketch2Backbone#download-the-full-corpus)
 
-Install `datasets` and `Pillow` to read a sample from the first shard.
+Download the full corpus (54.06 GB) with the Hugging Face CLI.
+
+```bash
+hf download LrZhang/Sketch2Backbone --repo-type dataset --local-dir Sketch2Backbone
+```
+
+To preview one shard, install `datasets` and `Pillow`.
 
 ```python
 from datasets import load_dataset
