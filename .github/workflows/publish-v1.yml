@@ -1,0 +1,64 @@
+name: Publish VenusSketch v1.0.0
+on:
+  push:
+    branches: [publish-venussketch-v1-0-0]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'zlr-zmm/VenusSketch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare and verify downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          xz -dc dist-v1/stage1_best.pt.xz > stage1_best.pt
+          xz -dc dist-v1/stage2_latest.pt.xz > stage2_latest.pt
+          cp dist-v1/performance_eval.tar.gz .
+          sha256sum --check <<'HASHES'
+          6e1a4102894746ecdd58c9729ed4ddf6fce3acc7f73a9398bd7afa3a35aa12d3  stage1_best.pt
+          d18695a2efa1eb775b1eaef927ebbc845e096d128bce37c8b8e578fc17fe6bce  stage2_latest.pt
+          a143c4976f188c70b3af79052479819607b7c2be2d78693f1952ec974afb986f  performance_eval.tar.gz
+          3a6e5a85b6d89a05411cc8463ef1ddc114e6e8714082c4e9d5606cf8e8a06646  LICENSE
+          HASHES
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          files = {
+              'checkpoints/stage1/best.pt': 'stage1_best.pt',
+              'checkpoints/stage2/latest.pt': 'stage2_latest.pt',
+              'checkpoints/LICENSE': 'LICENSE',
+          }
+          with zipfile.ZipFile('VenusSketch-checkpoints.zip', 'w') as z:
+              for name, src in files.items():
+                  item=zipfile.ZipInfo(name, (2026,12,16,0,0,0))
+                  item.external_attr=0o100644<<16
+                  z.writestr(item, Path(src).read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+          with zipfile.ZipFile('VenusSketch-checkpoints.zip') as z:
+              assert z.namelist()==list(files)
+              for name, src in files.items():
+                  assert z.read(name)==Path(src).read_bytes()
+          PY
+      - name: Publish release on the source commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **[Download both checkpoints](https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/VenusSketch-checkpoints.zip)** and unzip them in the VenusSketch repository root. The archive places both files in their default directories.
+
+          You can also download the models individually. Save `stage1_best.pt` as `checkpoints/stage1/best.pt` and `stage2_latest.pt` as `checkpoints/stage2/latest.pt`. The optional `performance_eval.tar.gz` archive is only needed for refolding.
+
+          [Installation and usage](https://github.com/zlr-zmm/VenusSketch/blob/v1.0.0/README.md) · [License](https://github.com/zlr-zmm/VenusSketch/blob/v1.0.0/LICENSE)
+
+          The original code and documentation are MIT-licensed. The weights are restricted to non-commercial academic research and education.
+          NOTES
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target 95768faec22c6248eaa2b08ea176dd053b6109b4 \
+            --title 'VenusSketch v1.0.0' --notes-file notes.md \
+            VenusSketch-checkpoints.zip stage1_best.pt stage2_latest.pt performance_eval.tar.gz
