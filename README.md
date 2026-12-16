@@ -11,7 +11,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Original code license](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 
-[Example](#top7-example) · [Installation](#1-installation) · [Checkpoints](#2-model-files) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
+[Example](#top7-example) · [Installation](#1-installation) · [Checkpoints](#2-checkpoints) · [Launch](#3-launch) · [Usage](#4-usage) · [License](#license)
 
 <br/>
 
@@ -73,20 +73,21 @@ python -m pip install transformers==4.57.6 accelerate biopython tmtools
 
 ---
 
-## 2. Model files
+## 2. Checkpoints
 
-The source includes the model definitions and the Top7 example. Inference requires two separate checkpoints. Check [GitHub Releases](https://github.com/zlr-zmm/VenusSketch/releases) for availability.
+**The checkpoints are not yet available for download.** You can [try the viewer](#try-the-viewer) and inspect the [saved Top7 result](docs/top7/stage2_result.pdb) without weights. Running inference requires both checkpoints.
 
-| File | Local path | Used for |
+If you already have the files, use the paths below relative to the repository root. To keep them elsewhere, set `VENUS_STAGE1_CHECKPOINT` and `VENUS_STAGE2_CHECKPOINT` in `.env`.
+
+| Checkpoint file | Default path | Used for |
 | --- | --- | --- |
 | `stage1_best.pt` | `checkpoints/stage1/best.pt` | Sketch lifting and secondary-structure prediction |
 | `stage2_latest.pt` | `checkpoints/stage2/latest.pt` | Backbone refinement |
-| `performance_eval.tar.gz` | Extract into `external/` to create `external/Performance_eval/` | Optional refolding |
 
 <details>
 <summary><b>Optional refolding assets</b></summary>
 
-Refolding also requires [ProteinMPNN](https://github.com/dauparas/ProteinMPNN) under `external/ProteinMPNN/` and [ESMFold](https://huggingface.co/facebook/esmfold_v1). The evaluator expects `self_consistency.py`, `metrics.py` and `pdb_utils.py` in `external/Performance_eval/`. To use a local ESMFold model, set `VENUS_ESMFOLD_MODEL` in `.env`.
+The optional evaluator archive is not yet published. Refolding also requires [ProteinMPNN](https://github.com/dauparas/ProteinMPNN) under `external/ProteinMPNN/` and [ESMFold](https://huggingface.co/facebook/esmfold_v1). The evaluator expects `self_consistency.py`, `metrics.py` and `pdb_utils.py` in `external/Performance_eval/`. To use a local ESMFold model, set `VENUS_ESMFOLD_MODEL` in `.env`.
 
 </details>
 
