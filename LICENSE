@@ -1,0 +1,43 @@
+VenusSketch Non-Commercial Academic Research License
+
+Copyright (c) 2026 VenusSketch Authors. All rights reserved.
+
+1. Grant of License
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software, associated documentation files, and released model weights
+(collectively, the "Work"), to use, copy, modify, and distribute the Work
+STRICTLY FOR NON-COMMERCIAL ACADEMIC RESEARCH AND EDUCATIONAL PURPOSES ONLY,
+subject to the following conditions:
+
+2. Commercial Use Prohibited
+Any commercial use of the Work, in whole or in part, is strictly prohibited
+without prior written permission from the copyright holders. Commercial use
+includes, but is not limited to:
+  (a) selling, licensing, sublicensing, renting, or otherwise distributing the
+      Work or derivative works for direct or indirect commercial advantage or
+      monetary compensation;
+  (b) using the Work to provide commercial services, SaaS/API offerings, or
+      paid consulting;
+  (c) internal research, product development, or deployment by for-profit
+      entities or commercial organizations.
+
+3. Attribution and Notice Retention
+The above copyright notice, this license notice, and all third-party license
+notices included in the repository must be retained in all copies or
+substantial portions of the Work.
+
+4. Third-Party Components
+Third-party code, models, and libraries referenced or included in this
+repository remain subject to their respective upstream licenses, including:
+  - DINOv3 (see licenses/DINOv3.md)
+  - OpenFold, ByteDance PAR, NVIDIA Proteina, and alphafold3-pytorch
+    (see service/stage2/THIRD_PARTY_LICENSES.md)
+  - Mol*, ProteinMPNN, and ESMFold
+
+5. Disclaimer of Warranty
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.

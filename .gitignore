@@ -1,0 +1,39 @@
+# Local configuration, virtual environments and caches
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.zip
+*.tar.gz
+/[ ]
+
+# Job data, local structures and downloaded assets
+runtime_jobs/
+checkpoints/
+external/
+release_assets/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.pdb
+*.ent
+*.cif
+*.fasta
+!docs/synthetic-trace.pdb
+!docs/top7/input.pdb
+!docs/top7/stage2_result.pdb
+!docs/top7/unlabeled.pdb
+
+# Frontend build and test output
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
