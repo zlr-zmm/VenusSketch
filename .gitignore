@@ -13,7 +13,9 @@ __pycache__/
 
 # Job data, local structures and downloaded assets
 runtime_jobs/
-checkpoints/
+**/checkpoints/**
+!/checkpoints/stage[12]/
+!/checkpoints/stage[12]/.gitkeep
 external/
 release_assets/
 *.pt

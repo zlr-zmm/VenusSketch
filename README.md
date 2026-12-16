@@ -75,19 +75,26 @@ python -m pip install transformers==4.57.6 accelerate biopython tmtools
 
 ## 2. Checkpoints
 
-**The checkpoints are not yet available for download.** You can [try the viewer](#try-the-viewer) and inspect the [saved Top7 result](docs/top7/stage2_result.pdb) without weights. Running inference requires both checkpoints.
+**[Download both checkpoints (ZIP, 137 MiB)](https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/VenusSketch-checkpoints.zip)** and extract the archive in the repository root. It places both files in [`checkpoints/`](checkpoints/). A fresh clone includes the directories only. You can [try the viewer](#try-the-viewer) without either model.
 
-If you already have the files, use the paths below relative to the repository root. To keep them elsewhere, set `VENUS_STAGE1_CHECKPOINT` and `VENUS_STAGE2_CHECKPOINT` in `.env`.
+```bash
+curl -fL https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/VenusSketch-checkpoints.zip -o VenusSketch-checkpoints.zip
+unzip -n VenusSketch-checkpoints.zip
+```
 
-| Checkpoint file | Default path | Used for |
+For individual downloads, save each file at the path shown below. Inference requires both files.
+
+| Download | Save as | Used for |
 | --- | --- | --- |
-| `stage1_best.pt` | `checkpoints/stage1/best.pt` | Sketch lifting and secondary-structure prediction |
-| `stage2_latest.pt` | `checkpoints/stage2/latest.pt` | Backbone refinement |
+| [`stage1_best.pt`](https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/stage1_best.pt) | `checkpoints/stage1/best.pt` | Sketch lifting and secondary-structure prediction |
+| [`stage2_latest.pt`](https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/stage2_latest.pt) | `checkpoints/stage2/latest.pt` | Backbone refinement |
+
+To store the files elsewhere, set `VENUS_STAGE1_CHECKPOINT` and `VENUS_STAGE2_CHECKPOINT` in `.env`.
 
 <details>
 <summary><b>Optional refolding assets</b></summary>
 
-The optional evaluator archive is not yet published. Refolding also requires [ProteinMPNN](https://github.com/dauparas/ProteinMPNN) under `external/ProteinMPNN/` and [ESMFold](https://huggingface.co/facebook/esmfold_v1). The evaluator expects `self_consistency.py`, `metrics.py` and `pdb_utils.py` in `external/Performance_eval/`. To use a local ESMFold model, set `VENUS_ESMFOLD_MODEL` in `.env`.
+Extract [`performance_eval.tar.gz`](https://github.com/zlr-zmm/VenusSketch/releases/download/v1.0.0/performance_eval.tar.gz) into `external/` to create `external/Performance_eval/`. Refolding also requires [ProteinMPNN](https://github.com/dauparas/ProteinMPNN) under `external/ProteinMPNN/` and [ESMFold](https://huggingface.co/facebook/esmfold_v1). To use a local ESMFold model, set `VENUS_ESMFOLD_MODEL` in `.env`.
 
 </details>
 
