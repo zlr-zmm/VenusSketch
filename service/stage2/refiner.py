@@ -124,9 +124,16 @@ class FullContextProteinaRefiner(nn.Module):
         generator: torch.Generator | None = None,
     ) -> torch.Tensor:
         """Integrate the redesign flow ODE from t_start to 1."""
+        # A broadcastable mask can silently select the entire chain or reuse
+        # another sample's edit region. Require an explicit mask per trace.
+        for mask in (redesign_mask, valid_mask):
+            if mask is None or mask.shape != stage1_coords.shape[:2]:
+                raise ValueError("Sampling masks must match the batch and residue dimensions")
         valid = valid_mask.bool()
         redesign = redesign_mask.bool() & valid
         context = valid & ~redesign
+        if not (redesign.any(dim=1) & context.any(dim=1)).all():
+            raise ValueError("Local sampling requires edited and fixed residues in every trace")
         t0 = torch.full(
             stage1_coords.shape[:2], t_start,
             device=stage1_coords.device, dtype=stage1_coords.dtype,

@@ -27,8 +27,15 @@ def canonicalize(pdb_path: Path, target: Path) -> int:
     lines = []
     serial = 1
     for position, residue in enumerate(structure.residues, 1):
+        # ProteinMPNN's fixed positions are indexed by Cα order. Match the
+        # parser's first Cα even if only an alternate conformer is available.
+        seen_ca = False
         for atom in residue.atom_lines:
-            if atom[16:17] not in {" ", "A", ""}:
+            if atom[12:16].strip() == "CA":
+                if seen_ca:
+                    continue
+                seen_ca = True
+            elif atom[16:17] not in {" ", "A", ""}:
                 continue
             line = atom.ljust(80)
             lines.append(
@@ -111,8 +118,8 @@ def evaluate(args) -> dict:
         raise ValueError("Choose an empty output directory for a new evaluation")
     length = canonicalize(pdb_path, canonical)
     mask = np.asarray(mask_values, dtype=bool)
-    if len(mask) != length or not mask.any():
-        raise ValueError("Mask must match the PDB length and select at least one redesigned residue")
+    if len(mask) != length or not mask.any() or mask.all():
+        raise ValueError("Mask must match the PDB length and include both edited and fixed residues")
     if output / "repair_mask.json" != mask_path:
         (output / "repair_mask.json").write_text(json.dumps(mask_values))
     protocol_path.write_text(json.dumps(protocol, indent=2))
